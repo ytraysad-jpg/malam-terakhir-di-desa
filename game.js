@@ -20,6 +20,7 @@ function build(){
  T(33,4,14,{t:'peti',l:'Peti terkunci'});T(28,3,12,{t:'hide',l:'Sembunyi'});
  O.push({x:11,y:5,t:'well',l:'Periksa timba'},{x:6,y:16,t:'door',l:'Pintu'},{x:34,y:19,t:'altar',l:'Altar'},{x:31,y:21,t:'foto',l:'Periksa nisan'});
  T(1,15,6,{t:'egg',l:'Periksa batu'});T(1,9,14,{t:'egg2',l:'Buka kotak'});T(4,21,12,{t:'egg3',l:'Periksa lemari tua'});
+  T(23,19,12,{t:'egg4',l:'Periksa foto misterius'});
  [[16,10],[23,10],[8,10],[9,8],[14,15],[24,15],[36,11],[13,22]].forEach(([x,y])=>T(x,y,10,{t:'hide',l:'Sembunyi'}));
  for(let n=0;n<260;n++){const x=1+(rnd()*(W-2)|0),y=1+(rnd()*(H-2)|0);let ok=1;
   for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++)if(tile(x+i,y+j))ok=0;
@@ -109,7 +110,7 @@ function obj(){if(!got.kunci)return'Cari kunci rumah Ibu.';if(!got.surat)return'
 function act(){if(hid){hid=0;px=hx;py=hy;return}const o=near();if(o)handle(o)}
 function take(k,txt){got[k]=inv[k]=1;pickup();say(txt)}
 function handle(o){const t=o.t;
- if(t=='egg')return egg();if(t=='egg2')return egg2();if(t=='egg3')return egg3();
+ if(t=='egg')return egg();if(t=='egg2')return egg2();if(t=='egg3')return egg3();if(t=='egg4')return egg4();
  if(t=='hide'){hid=1;hx=px;hy=py;px=o.x*16+8;py=o.y*16+8;return}
  if(t=='sign')return got.sign=1,say(["Papan pengumuman desa. Tulisannya hampir pudar:","“Peti milik Pak Lurah dikunci. Sandinya empat – tujuh – satu. Jangan sebut pada siapa pun, apalagi malam Jumat.”"]);
  if(t=='kemenyan')return got.kemenyan?say("Meja kosong. Hanya debu dan abu dupa."):take('kemenyan',"Segumpal kemenyan di atas meja balai. Kau mengambilnya.");
@@ -248,20 +249,23 @@ function jumpScr(){X.fillStyle=JT%6<3?'#200':'#000';X.fillRect(0,0,VW,VH);const 
  if(PC3){const w=z*.75;X.drawImage(PC3,VW/2-w/2+j,VH/2-z/2+j,w,z)}
  if(JT>12&&JT%10<5){X.fillStyle='rgba(255,0,0,.25)';X.fillRect(0,0,VW,VH)}
  X.fillStyle='rgba(255,255,255,.4)';for(let i=0;i<70;i++)X.fillRect(ri(VW),ri(VH),1,1)}
-let PT=0,PC=null,PC2=null,PV=0;
+let PT=0,PC=null,PC2=null,PC4=null,PV=0;
 const PH2=new Image();PH2.onload=()=>{const c=document.createElement('canvas');c.width=30;c.height=40;c.getContext('2d').drawImage(PH2,0,0,30,40);PC2=c};PH2.src='assets/egg2.jpg';
+const PH4=new Image();PH4.onload=()=>{const c=document.createElement('canvas');c.width=36;c.height=48;c.getContext('2d').drawImage(PH4,0,0,36,48);PC4=c};PH4.src='assets/egg4.jpg';
+function egg4(){if(got.egg4)return say('Foto itu sudah kau simpan dalam ingatan.');
+ got.egg4=1;say(['Di tepi jalan, kau menemukan foto kecil yang terselip di antara batu-batu.','Wajah pada foto itu tampak akrab. Seolah seseorang dari dunia lain sedang berkunjung ke desa ini.','Di balik foto tertulis: “Terima kasih sudah memainkan Malam Terakhir di Desa.”'],()=>{st='photo';PT=0;PV=2;tone(659,.6,.05);tone(784,.6,.04,.15);tone(988,.9,.04,.3)})}
 function egg2(){if(got.egg2)return say('Kotak kayu itu kosong sekarang. Tapi cahayanya masih terasa hangat.');
  got.egg2=1;say(['Sebuah kotak kayu kecil terselip di sudut dekat gerbang. Di dalamnya ada selembar foto.','Seseorang berkacamata tersenyum tipis, memakai topi oranye yang lucu. Anehnya, lenteramu terasa lebih hangat.'],()=>{st='photo';PT=0;PV=1;tone(659,.6,.05);tone(784,.6,.04,.15);tone(988,.9,.04,.3)})}
 const PH=new Image();PH.onload=()=>{const c=document.createElement('canvas');c.width=36;c.height=48;c.getContext('2d').drawImage(PH,0,0,36,48);PC=c};PH.src='assets/egg1.jpg';
 if(document.fonts)document.fonts.load('20px VT323');
-function closePhoto(){st='play';toast(PV?'Lentera lebih terang! Easter egg #2':'Jiwa pulih. Easter egg ditemukan!','#80e0a0')}
+function closePhoto(){st='play';toast(PV===2?'Foto misterius ditemukan! Easter egg #4':(PV===1?'Lentera lebih terang! Easter egg #2':'Jiwa pulih. Easter egg ditemukan!'),'#80e0a0')}
 function egg(){if(got.egg)return say('Batu nisan kecil ini hanya menyimpan bekas pelukan hangat. Tak ada apa-apa lagi.');
  got.egg=1;say(['Sebuah batu nisan kecil tanpa nama, tersembunyi dekat gerbang. Di bawahnya terselip selembar foto lusuh.','Dua orang saling merangkul di bawah pohon. Wajah salah satunya tertutup tangan.'],()=>{st='photo';PT=0;PV=0;san=100;tone(523,.6,.05);tone(659,.6,.04,.15);tone(784,.9,.04,.3)})}
 function photo(){PT++;X.fillStyle='rgba(0,0,0,.9)';X.fillRect(0,0,VW,VH);
  X.save();X.translate(160,80);X.rotate(-.03);X.translate(-160,-80);
  X.fillStyle='#e8e2d0';X.fillRect(105,8,110,140);X.fillStyle='#111';X.fillRect(111,14,98,122);
- const P=PV?PC2:PC;if(P){X.drawImage(P,115,16,90,120);X.fillStyle='rgba(190,150,90,.25)';X.fillRect(115,16,90,120);X.fillStyle='rgba(0,0,0,.2)';for(let i=0;i<120;i+=2)X.fillRect(115,16+i,90,1)}
- X.restore();X.textAlign='center';X.font='8px monospace';tx(PV?'Tersenyum di tengah gelap':'Kenangan yang tak ikut hilang',160,164,'#e8d9b0');tx(TOUCH?'ketuk untuk menutup':'[E] tutup',160,174,'#999');X.textAlign='left'}
+ const P=PV===2?PC4:(PV===1?PC2:PC);if(P){X.drawImage(P,115,16,90,120);X.fillStyle='rgba(190,150,90,.25)';X.fillRect(115,16,90,120);X.fillStyle='rgba(0,0,0,.2)';for(let i=0;i<120;i+=2)X.fillRect(115,16+i,90,1)}
+ X.restore();X.textAlign='center';X.font='8px monospace';tx(PV===2?'Seseorang dari dunia nyata':(PV===1?'Tersenyum di tengah gelap':'Kenangan yang tak ikut hilang'),160,164,'#e8d9b0');tx(TOUCH?'ketuk untuk menutup':'[E] tutup',160,174,'#999');X.textAlign='left'}
 let Q={},TO=null;
 const CH=[
  ['Bab 1: Pulang',[['Baca papan di Balai Desa',()=>got.sign],['Ambil kunci di sumur',()=>got.kunci],['Masuk rumah Ibu, baca surat',()=>got.surat]]],
