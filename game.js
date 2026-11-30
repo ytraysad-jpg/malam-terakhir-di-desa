@@ -91,7 +91,7 @@ pengganti:["PENJAGA DESA",["Kau melangkah ke lingkaran altar dan sosok itu lenya
 lingkaran:["LINGKARAN TERPUTUS",["Kau mengangkat foto itu. Sosok tanpa wajah terdiam; perlahan wajahnya terbentuk: Bapak, yang hilang sejak kau kecil.","“Akulah yang menanam kutukan itu, agar kalian tak mati kelaparan.”","Keris itu retak sendiri. Fajar menyingkap seluruh desa, dan Ibu menggenggam tanganmu.","Untuk pertama kalinya, tak ada lagi yang lenyap."]]};
 const EN=Object.keys(ED).length;
 function reset(){build();paintAll();Q={};TO=null;px=40;py=208;hid=0;stam=100;san=100;fear=0;inv={};got={};tired=0;buf='';T=0;gateCd=0;pr=0;walk=0;
- E=[mkE('K','Kuntilanak',.5,1,75,1,[[11,9],[11,7],[8,9],[14,10],[11,11]]),mkE('P','Pocong',.3,.8,65,0,[[19,10],[19,15],[24,13],[19,5],[16,5],[22,5]]),mkE('G','Genderuwo',.45,.95,62,0,[[30,11],[36,13],[30,6],[26,14]])];
+ E=[mkE('K','Kuntilanak',.31,55,75,1,[[11,9],[11,7],[8,9],[14,10],[11,11]]),mkE('P','Pocong',.3,.8,65,0,[[19,10],[19,15],[24,13],[19,5],[16,5],[22,5]]),mkE('G','Genderuwo',.45,.95,62,0,[[30,11],[36,13],[30,6],[26,14]])];
  SH={vis:0,t:1800,x:0,y:0}}
 function blocked(x,y,hw=4,hh=3){for(const[a,b]of[[-hw,-hh],[hw,-hh],[-hw,hh],[hw,hh]])if(SOL.has(tile((x+a)/16|0,(y+b)/16|0)))return 1;return 0}
 function los(a,b,c,d){const n=Math.hypot(c-a,d-b)/6|0;for(let i=1;i<n;i++){const t=i/n;if(SOL.has(tile((a+(c-a)*t)/16|0,(b+(d-b)*t)/16|0)))return 0}return 1}
